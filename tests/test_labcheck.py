@@ -175,6 +175,14 @@ def test_reports_preserve_csv_and_include_hash_and_disclaimer(tmp_path: Path) ->
     assert "PASSED" in md_text
 
 
+def test_markdown_report_renders_dash_for_none_std(tmp_path: Path) -> None:
+    csv_file = tmp_path / "single.csv"
+    csv_file.write_text("x\n42.0\n", encoding="utf-8")
+    _, md_path, _ = generate_reports(csv_file, output_dir=tmp_path)
+    md_text = md_path.read_text(encoding="utf-8")
+    assert "| `x` | float | 1 | 0 | 42.0 | 42.0 | 42.0 | 42.0 | - | - |" in md_text
+
+
 def test_cli_commands(tmp_path: Path) -> None:
     assert main(["inspect", str(SAMPLE_CSV)]) == 0
     assert main(["validate", str(SAMPLE_CSV), "-m", str(SAMPLE_META)]) == 0

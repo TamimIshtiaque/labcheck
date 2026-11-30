@@ -81,11 +81,16 @@ def render_markdown_report(payload: dict[str, Any]) -> str:
 
     for col in dataset["columns"]:
         stats = col.get("stats") or {}
+
+        def _fmt(key: str) -> str:
+            val = stats.get(key)
+            return "-" if val is None else str(val)
+
         lines.append(
             f"| `{col['name']}` | {col['inferred_type']} | {col['non_null_count']} | "
-            f"{col['missing_count']} | {stats.get('min', '-')} | {stats.get('max', '-')} | "
-            f"{stats.get('mean', '-')} | {stats.get('median', '-')} | "
-            f"{stats.get('std', '-')} | {stats.get('unique_count', '-')} |"
+            f"{col['missing_count']} | {_fmt('min')} | {_fmt('max')} | "
+            f"{_fmt('mean')} | {_fmt('median')} | "
+            f"{_fmt('std')} | {_fmt('unique_count')} |"
         )
 
     lines.extend(["", "## 4. Metadata Validation", ""])
